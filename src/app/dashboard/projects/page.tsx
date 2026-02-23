@@ -45,7 +45,10 @@ export default function ProjectsPage() {
     e.preventDefault()
 
     const trimmed = name.trim()
-    if (!trimmed) return
+    if (!trimmed) {
+      setStatus('Please enter a project name.')
+      return
+    }
 
     setSaving(true)
     setError(null)
@@ -74,10 +77,11 @@ export default function ProjectsPage() {
       return
     }
 
-    setStatus(`Inserted project`)
+    setStatus('Project added.')
     setName('')
     await loadProjects()
     setSaving(false)
+    setTimeout(() => setStatus(null), 1500)
   }
 
   async function removeProject(id: string) {
